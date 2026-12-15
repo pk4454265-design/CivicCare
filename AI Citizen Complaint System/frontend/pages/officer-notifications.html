@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Officer Portal</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../css/officer-notifications.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <div class="brand-text">
+                    <span>Officer Portal</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="../pages/officer.dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="../pages/assigned-complaint.html"><i class="fa-solid fa-file-lines"></i> Assigned complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/pending-complaint.html"><i class="fa-solid fa-clock-rotate-left"></i> Pending Complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/In-progess-complaint.html"><i class="fa-solid fa-spinner"></i> In Progress</a>
+                </li>
+                <li>
+                    <a href="../pages/resolved-complaint.html"><i class="fa-solid fa-circle-check"></i> Resolved Complaints</a>
+                </li>
+                <li class="active">
+                    <a href="../pages/officer-notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="badge">3</span></a>
+                </li>
+                <li>
+                    <a href="../pages/officer-profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+                </li>
+                <li>
+                    <a href="../pages/officer-settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Notifications</h1>
+                    <p>Stay updated with recent alerts, citizen reports, and department updates.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="notification-icon active-bell">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <div class="avatar">PR</div>
+                        <div class="user-meta">
+                            <strong>Prashant Kumar</strong>
+                            <span>Municipal Officer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <!-- 4 Top Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon all"><i class="fa-solid fa-bell"></i></div>
+                        <div class="stat-details">
+                            <h3>All Notifications</h3>
+                            <span class="stat-number">08</span>
+                            <p>Total alerts received</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon unread"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="stat-details">
+                            <h3>Unread</h3>
+                            <span class="stat-number">03</span>
+                            <p>Requires your attention</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon updates"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="stat-details">
+                            <h3>Complaint Updates</h3>
+                            <span class="stat-number">03</span>
+                            <p>Citizen follow-ups</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon alerts"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="stat-details">
+                            <h3>System Alerts</h3>
+                            <span class="stat-number">02</span>
+                            <p>System announcements</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Card Container -->
+                <div class="notification-card-container">
+                    <div class="notif-header-bar">
+                        <div class="notif-title-area">
+                            <h2>Recent Alerts</h2>
+                            <p>Here are your latest alerts and notifications.</p>
+                        </div>
+
+                        <!-- Backend Form for Mark All Read -->
+                        <form action="/api/officer/notifications/mark-read" method="POST">
+                            <button type="submit" class="btn-mark-read">
+                                <i class="fa-solid fa-check"></i> Mark all as read
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Notifications List Items -->
+                    <div class="notifications-list">
+                        
+                        <!-- Item 1 (Unread) -->
+                        <div class="notif-item unread">
+                            <div class="notif-unread-dot"></div>
+                            <div class="notif-type-icon assigned"><i class="fa-solid fa-file-lines"></i></div>
+                            <div class="notif-content-body">
+                                <strong>New Complaint Assigned</strong>
+                                <p>Complaint CMP-1025 (Large pothole near Sector 15) has been assigned to your department.</p>
+                            </div>
+                            <div class="notif-meta-badges">
+                                <span class="tag cmp">CMP-1025</span>
+                                <span class="timestamp"><i class="fa-regular fa-clock"></i> Today, 11:10 AM</span>
+                            </div>
+                            <div class="notif-action-btn">
+                                <a href="update-complaint.html?id=1025" class="btn-view-notif">View <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 (Unread) -->
+                        <div class="notif-item unread">
+                            <div class="notif-unread-dot"></div>
+                            <div class="notif-type-icon status-update"><i class="fa-solid fa-rotate"></i></div>
+                            <div class="notif-content-body">
+                                <strong>Citizen Status Inquiry</strong>
+                                <p>Citizen raised a query regarding the delayed timeline of complaint CMP-1024.</p>
+                            </div>
+                            <div class="notif-meta-badges">
+                                <span class="tag cmp">CMP-1024</span>
+                                <span class="timestamp"><i class="fa-regular fa-clock"></i> Today, 09:15 AM</span>
+                            </div>
+                            <div class="notif-action-btn">
+                                <a href="update-complaint.html?id=1024" class="btn-view-notif">View <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="notif-item">
+                            <div class="notif-unread-dot" style="background: transparent;"></div>
+                            <div class="notif-type-icon resolved"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="notif-content-body">
+                                <strong>Task Successfully Closed</strong>
+                                <p>Complaint CMP-1021 has been successfully marked as resolved and verified.</p>
+                            </div>
+                            <div class="notif-meta-badges">
+                                <span class="tag resolved-badge">Resolved</span>
+                                <span class="tag cmp">CMP-1021</span>
+                                <span class="timestamp"><i class="fa-regular fa-clock"></i> 08 Sep 2026, 03:40 PM</span>
+                            </div>
+                            <div class="notif-action-btn">
+                                <a href="view-complaint.html?id=1021" class="btn-view-notif">View <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination Footer -->
+                    <div class="table-pagination-footer">
+                        <span class="pagination-info">Showing 1–3 of 8 notifications</span>
+                        <div class="pagination-buttons">
+                            <button class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">Next <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>&copy; 2026 CivicCare. Municipal Officer Resolution System.</p>
+            </footer>
+        </main>
+    </div>
+
+</body>
+</html>

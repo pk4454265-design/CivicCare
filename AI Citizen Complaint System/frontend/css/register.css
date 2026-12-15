@@ -1,0 +1,422 @@
+/* Variables & Setup - Premium Aesthetic */
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --text-color: #0f172a;
+    --text-light: #64748b;
+    --bg-color: #f8fafc;
+    --white: #ffffff;
+    --border-color: #e2e8f0;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    background: radial-gradient(circle at 10% 20%, #eff6ff 0%, #e2e8f0 90%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.75rem;
+    overflow: hidden;
+}
+
+/* Main Split Container - Locked to fit standard laptop viewport */
+.register-container {
+    display: flex;
+    max-width: 1020px;
+    width: 100%;
+    height: 88vh;
+    max-height: 640px;
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15), 
+                0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    overflow: hidden;
+}
+
+/* Left Section - Branding & Quote */
+.register-left {
+    flex: 0.95;
+    background: beige;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background light orb */
+.register-left::before {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.brand-logo, .brand-message, .left-footer-placeholder {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-logo {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.2));
+}
+
+.brand-message {
+    margin: auto 1rem;
+}
+
+/* Clean Header styling without any blue line */
+.hero-quote-box {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.hero-quote-box h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+}
+
+.sub-message {
+    font-style: italic;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding-left: 0.25rem;
+}
+
+/* Right Section (Form Card) */
+.register-right {
+    flex: 1.15;
+    padding: 1.75rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--white);
+    overflow-y: auto;
+}
+
+.register-right::-webkit-scrollbar {
+    width: 4px;
+}
+.register-right::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 4px;
+}
+
+.form-card {
+    width: 100%;
+}
+
+.top-nav-link {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.25rem;
+}
+
+.back-home-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: var(--transition);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+}
+
+.back-home-top:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background-color: var(--primary-light);
+    transform: translateY(-1px);
+}
+
+.form-header {
+    margin-bottom: 0.85rem;
+}
+
+.form-header h2 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.form-header p {
+    color: var(--text-light);
+    font-size: 0.8rem;
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 0.6rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 0.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.input-field-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.input-field-wrapper input, 
+.input-field-wrapper select {
+    width: 100%;
+    padding: 0.48rem 0.8rem 0.48rem 2.35rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    outline: none;
+    transition: var(--transition);
+    background-color: #f8fafc;
+    color: var(--text-color);
+}
+
+.input-field-wrapper select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.select-wrapper::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.65rem;
+    pointer-events: none;
+}
+
+.input-field-wrapper input:focus, 
+.input-field-wrapper select:focus {
+    border-color: var(--primary-color);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.input-field-wrapper input:focus ~ .input-icon,
+.input-field-wrapper select:focus ~ .input-icon {
+    color: var(--primary-color);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.password-toggle:hover {
+    color: var(--primary-color);
+}
+
+/* Terms Checkbox */
+.form-options {
+    margin: 0.6rem 0;
+}
+
+.terms-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-light);
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-weight: 500;
+    user-select: none;
+}
+
+.terms-checkbox input[type="checkbox"] {
+    accent-color: var(--primary-color);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    border: none;
+    padding: 0.62rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Form Footer */
+.form-footer {
+    margin-top: 0.7rem;
+    text-align: center;
+}
+
+.login-prompt {
+    font-size: 0.78rem;
+    color: var(--text-light);
+}
+
+.login-prompt a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.login-prompt a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* Guidelines List Styling - Clean & Seamless */
+.guidelines-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 0.75rem;
+}
+
+.guide-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    transition: transform 0.2s ease;
+}
+
+.guide-item:hover {
+    transform: translateX(4px);
+    background: transparent;
+}
+
+.guide-num {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--white);
+    background: var(--primary-color);
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
+}
+
+.guide-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.guide-text strong {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.guide-text p {
+    font-size: 0.74rem;
+    color: var(--text-light);
+    line-height: 1.35;
+    margin-top: 0.1rem;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 900px) {
+    body {
+        overflow-y: auto;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    .register-container {
+        flex-direction: column;
+        height: auto;
+        max-height: none;
+    }
+    
+    .register-left {
+        padding: 1.5rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .register-right {
+        padding: 1.5rem;
+    }
+}

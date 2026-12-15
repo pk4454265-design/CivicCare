@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In Progress Complaints - Officer Portal</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../css/In-progress-complaints.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <div class="brand-text">
+                    <span>Officer Portal</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="../pages/officer.dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="../pages/assigned-complaint.html"><i class="fa-solid fa-file-lines"></i> Assigned complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/pending-complaint.html"><i class="fa-solid fa-clock-rotate-left"></i> Pending Complaint</a>
+                </li>
+                <li class="active">
+                    <a href="../pages/In-progess-complaint.html"><i class="fa-solid fa-spinner"></i> In Progress</a>
+                </li>
+                <li>
+                    <a href="../pages/resolved-complaint.html"><i class="fa-solid fa-circle-check"></i> Resolved Complaints</a>
+                </li>
+                <li>
+                    <a href="../pages/officer-notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="badge">3</span></a>
+                </li>
+                <li>
+                    <a href="../pages/officer-profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+                </li>
+                <li>
+                    <a href="../pages/officer-settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>In Progress Complaints</h1>
+                    <p>Monitor complaints that are currently being processed or worked on by field units.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="dot"></span>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <div class="avatar">PR</div>
+                        <div class="user-meta">
+                            <strong>Prashant Kumar</strong>
+                            <span>Municipal Officer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <!-- Main Table Card Container -->
+                <div class="table-card">
+                    <div class="table-header-controls">
+                        <div class="table-title">
+                            <h2>Active Processing List</h2>
+                            <p>Complaints under active execution and field inspection.</p>
+                        </div>
+                        
+                        <!-- Backend GET Filter & Search Form -->
+                        <form action="/api/officer/in-progress-complaints" method="GET" class="filter-controls-form">
+                            <div class="search-input-wrap">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" name="search" placeholder="Search by ID or title...">
+                            </div>
+
+                            <div class="category-select-wrap">
+                                <select name="category">
+                                    <option value="" selected>All Categories</option>
+                                    <option value="Roads">Roads & Infrastructure</option>
+                                    <option value="Sanitation">Sanitation & Garbage</option>
+                                    <option value="Electrical">Street Lights</option>
+                                    <option value="Water">Water Supply</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-filter-submit">Filter</button>
+                        </form>
+                    </div>
+
+                    <!-- Complaints Data Table -->
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Location</th>
+                                    <th>Submitted</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Backend Loop Placeholder -->
+                                <tr>
+                                    <td><strong>CMP-1025</strong></td>
+                                    <td>Large pothole near Sector 15</td>
+                                    <td>Roads</td>
+                                    <td>Sector 15</td>
+                                    <td>08 Sep 2026</td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge progress">In Progress</span></td>
+                                    <td>
+                                        <a href="update-complaint.html?id=1025" class="btn-action-view">
+                                            Update Status <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CMP-1018</strong></td>
+                                    <td>Water pipeline leakage near main market</td>
+                                    <td>Water</td>
+                                    <td>Sector 4</td>
+                                    <td>02 Sep 2026</td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge progress">In Progress</span></td>
+                                    <td>
+                                        <a href="update-complaint.html?id=1018" class="btn-action-view">
+                                            Update Status <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination Footer -->
+                    <div class="table-pagination-footer">
+                        <span class="pagination-info">Showing 1–2 of 8 in-progress complaints</span>
+                        <div class="pagination-buttons">
+                            <button class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>&copy; 2026 CivicCare. Municipal Officer Resolution System.</p>
+            </footer>
+        </main>
+    </div>
+
+</body>
+</html>

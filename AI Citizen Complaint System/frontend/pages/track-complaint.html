@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint - CivicCare</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/track-complaint.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <div class="brand-text">
+                    <span>A Cleaner Tomorrow,<br>A Happier You</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="../pages/citizen-dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="../pages/register-complaint.html"><i class="fa-solid fa-square-plus"></i> Register Complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/my-complaint.html"><i class="fa-solid fa-folder-open"></i> My Complaints</a>
+                </li>
+                <li class="active">
+                    <a href="../pages/track-complaint.html"><i class="fa-solid fa-magnifying-glass"></i> Track Complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/notification.html"><i class="fa-solid fa-bell"></i> Notification <span class="badge">2</span></a>
+                </li>
+                <li>
+                    <a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-tagline">
+                    <strong>Clean Cities</strong>
+                    <span>Stronger Communities</span>
+                </div>
+                <a href="../index.html" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Track Complaint</h1>
+                    <p>Monitor the progress of your complaint from submission to resolution.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="profile-info">
+                        <div class="avatar">RS</div>
+                        <div class="user-meta">
+                            <strong>Rahul Sharma</strong>
+                            <span>Citizen</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <!-- Track Input Search Section -->
+                <div class="track-search-card">
+                    <div class="track-search-title">
+                        <div class="search-icon-box"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <div>
+                            <h3>Track Your Complaint</h3>
+                            <p>Enter the complaint ID received after submitting your complaint.</p>
+                        </div>
+                    </div>
+                    
+                    <form action="/api/complaints/track" method="GET" class="track-form-group">
+                        <div class="track-input-wrap">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <input type="text" name="complaint_id" value="CMP-1025" placeholder="Enter Complaint ID e.g. CMP-1025" required>
+                        </div>
+                        <button type="submit" class="btn-track-submit">
+                            <i class="fa-solid fa-magnifying-glass"></i> Track Complaint
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Complaint Summary Card -->
+                <div class="summary-card-main">
+                    <div class="summary-card-header">
+                        <div class="summary-title-flex">
+                            <div class="summary-icon-box"><i class="fa-solid fa-file-invoice"></i></div>
+                            <div>
+                                <h3>Complaint Summary</h3>
+                                <p>Key details about your complaint.</p>
+                            </div>
+                        </div>
+                        <span class="status-badge progress">In Progress</span>
+                    </div>
+
+                    <div class="summary-details-grid">
+                        <div class="sum-item">
+                            <span class="sum-label">Complaint ID</span>
+                            <strong class="sum-value">CMP-1025</strong>
+                        </div>
+                        <div class="sum-item">
+                            <span class="sum-label">Complaint Title</span>
+                            <strong class="sum-value">Large pothole near Sector 15</strong>
+                        </div>
+                        <div class="sum-item">
+                            <span class="sum-label">Category</span>
+                            <strong class="sum-value">Road & Infrastructure</strong>
+                        </div>
+                        <div class="sum-item">
+                            <span class="sum-label">Priority</span>
+                            <span class="priority-badge high">High</span>
+                        </div>
+                        <div class="sum-item">
+                            <span class="sum-label">Submitted</span>
+                            <strong class="sum-value"><i class="fa-regular fa-calendar"></i> 08 Sep 2026</strong>
+                        </div>
+                        <div class="sum-item">
+                            <span class="sum-label">Location</span>
+                            <strong class="sum-value"><i class="fa-solid fa-location-dot"></i> Sector 15, Near City College</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complaint Status Timeline Section -->
+                <div class="timeline-card">
+                    <div class="timeline-card-header">
+                        <h3>Complaint Status Timeline</h3>
+                        <p>Track the journey of your complaint through each stage.</p>
+                    </div>
+
+                    <div class="timeline-progress-track">
+                        <!-- Step 1 -->
+                        <div class="timeline-step completed">
+                            <div class="step-indicator"><i class="fa-solid fa-check"></i></div>
+                            <div class="step-content">
+                                <span class="step-num">01</span>
+                                <strong>Complaint Submitted</strong>
+                                <span class="step-time">08 Sep 2026, 10:32 AM</span>
+                                <p>Your complaint was successfully submitted.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="timeline-step completed">
+                            <div class="step-indicator"><i class="fa-solid fa-check"></i></div>
+                            <div class="step-content">
+                                <span class="step-num">02</span>
+                                <strong>AI Analysis Completed</strong>
+                                <span class="step-time">08 Sep 2026, 10:33 AM</span>
+                                <p>Complaint categorized as Road & Infrastructure.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="timeline-step completed">
+                            <div class="step-indicator"><i class="fa-solid fa-check"></i></div>
+                            <div class="step-content">
+                                <span class="step-num">03</span>
+                                <strong>Assigned to Department</strong>
+                                <span class="step-time">08 Sep 2026, 11:10 AM</span>
+                                <p>Assigned to Public Works Department.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 (Active) -->
+                        <div class="timeline-step active">
+                            <div class="step-indicator">04</div>
+                            <div class="step-content">
+                                <span class="step-num">04</span>
+                                <strong>Officer Working</strong>
+                                <span class="step-time">09 Sep 2026, 09:15 AM</span>
+                                <p>Assigned officer has started working on the complaint.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 (Pending) -->
+                        <div class="timeline-step pending">
+                            <div class="step-indicator">05</div>
+                            <div class="step-content">
+                                <span class="step-num">05</span>
+                                <strong>Resolved</strong>
+                                <span class="step-time">Pending</span>
+                                <p>Your complaint will be marked as resolved once the issue is completed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom 4 Info Cards Grid -->
+                <div class="bottom-info-grid">
+                    
+                    <!-- Card 1: AI Analysis -->
+                    <div class="info-widget">
+                        <div class="widget-header">
+                            <div class="w-icon ai"><i class="fa-solid fa-robot"></i></div>
+                            <div>
+                                <h4>AI Complaint Analysis</h4>
+                                <p>AI analyzed your complaint and recommended the appropriate category, priority and department.</p>
+                            </div>
+                        </div>
+                        <div class="ai-meta-list">
+                            <div class="ai-meta-row">
+                                <span>AI Category</span>
+                                <span class="badge-tag green">Road & Infrastructure</span>
+                            </div>
+                            <div class="ai-meta-row">
+                                <span>Suggested Priority</span>
+                                <span class="badge-tag red">High</span>
+                            </div>
+                            <div class="ai-meta-row">
+                                <span>Recommended Department</span>
+                                <span class="badge-tag blue">Public Works Department</span>
+                            </div>
+                            <div class="ai-meta-row">
+                                <span>AI Confidence</span>
+                                <strong class="conf-val">94%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Assigned Department -->
+                    <div class="info-widget">
+                        <div class="widget-header">
+                            <div class="w-icon dept"><i class="fa-solid fa-building-columns"></i></div>
+                            <div>
+                                <h4>Assigned Department</h4>
+                                <p>Your complaint has been assigned for resolution.</p>
+                            </div>
+                        </div>
+                        <div class="dept-assigned-box">
+                            <div class="dept-officer-info">
+                                <div class="officer-avatar-icon"><i class="fa-solid fa-user-tie"></i></div>
+                                <div>
+                                    <strong>Public Works Department</strong>
+                                </div>
+                            </div>
+                            <div class="dept-sub-info">
+                                <div>
+                                    <span class="sub-lbl">Assigned Officer</span>
+                                    <strong class="sub-val">Raj Kumar</strong>
+                                </div>
+                                <div>
+                                    <span class="sub-lbl">Status</span>
+                                    <strong class="sub-val status-working"><i class="fa-solid fa-circle"></i> Currently Working</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Latest Update -->
+                    <div class="info-widget">
+                        <div class="widget-header">
+                            <div class="w-icon update"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <div>
+                                <h4>Latest Update</h4>
+                                <p>Most recent update on your complaint.</p>
+                            </div>
+                        </div>
+                        <div class="latest-update-box">
+                            <div class="update-timestamp"><i class="fa-regular fa-calendar"></i> 09 Sep 2026 • 09:15 AM</div>
+                            <p class="update-text">&ldquo;Inspection has been completed. Repair work has been scheduled.&rdquo;</p>
+                            <div class="update-author">
+                                <i class="fa-solid fa-building-shield"></i> Updated by <strong>Public Works Department</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Complaint Evidence -->
+                    <div class="info-widget">
+                        <div class="widget-header">
+                            <div class="w-icon evidence"><i class="fa-solid fa-image"></i></div>
+                            <div>
+                                <h4>Complaint Evidence</h4>
+                                <p>Photo/video submitted with your complaint.</p>
+                            </div>
+                        </div>
+                        <div class="evidence-preview-box">
+                            <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=400&q=80" alt="Pothole Evidence">
+                            <span><i class="fa-regular fa-clock"></i> Uploaded on 08 Sep 2026</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Page Action Bottom Buttons -->
+                <div class="page-action-footer-btns">
+                    <a href="my-complaints.html" class="btn-outline-back">
+                        <i class="fa-solid fa-arrow-left"></i> Back to My Complaints
+                    </a>
+                    <a href="register-complaint.html" class="btn-primary-report">
+                        <i class="fa-solid fa-plus"></i> Report Another Complaint
+                    </a>
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>&copy; 2026 CivicCare. Citizen Complaint Resolution System.</p>
+            </footer>
+        </main>
+    </div>
+
+</body>
+</html>

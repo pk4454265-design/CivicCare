@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/citizen-notification.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <div class="brand-text">
+                    <span>A Cleaner Tomorrow,<br>A Happier You</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="../pages/citizen-dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="../pages/register-complaint.html"><i class="fa-solid fa-square-plus"></i> Register Complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/my-complaint.html"><i class="fa-solid fa-folder-open"></i> My Complaints</a>
+                </li>
+                <li>
+                    <a href="../pages/track-complaint.html"><i class="fa-solid fa-magnifying-glass"></i> Track Complaint</a>
+                </li>
+                <li class="active">
+                    <a href="../pages/citizen-notification.html"><i class="fa-solid fa-bell"></i> Notification <span class="badge">2</span></a>
+                </li>
+                <li>
+                    <a href="../pages/profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-tagline">
+                    <strong>Clean Cities</strong>
+                    <span>Stronger Communities</span>
+                </div>
+                <a href="../index.html" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Notifications</h1>
+                    <p>Stay updated with the latest activity on your complaints.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="notification-icon active-bell">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div class="profile-info">
+                        <div class="avatar">RS</div>
+                        <div class="user-meta">
+                            <strong>Rahul Sharma</strong>
+                            <span>Citizen</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <!-- 4 Top Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon all"><i class="fa-solid fa-bell"></i></div>
+                        <div class="stat-details">
+                            <h3>All Notifications</h3>
+                            <span class="stat-number">08</span>
+                            <p>Total notifications received</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon unread"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="stat-details">
+                            <h3>Unread</h3>
+                            <span class="stat-number">02</span>
+                            <p>You have 2 unread notifications</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon updates"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="stat-details">
+                            <h3>Complaint Updates</h3>
+                            <span class="stat-number">06</span>
+                            <p>Updates on your complaints</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon alerts"><i class="fa-solid fa-gear"></i></div>
+                        <div class="stat-details">
+                            <h3>System Alerts</h3>
+                            <span class="stat-number">02</span>
+                            <p>Important system notifications</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Main List Section -->
+                <div class="notification-card-container">
+                    <div class="notif-header-bar">
+                        <div class="notif-title-area">
+                            <h2>Notifications</h2>
+                            <p>Here are your latest notifications.</p>
+                        </div>
+
+                        <!-- Filter Tabs & Mark as read button -->
+                        <div class="notif-actions-group">
+                            <div class="filter-tabs">
+                                <button type="button" class="tab-btn active" data-filter="all">All</button>
+                                <button type="button" class="tab-btn" data-filter="unread">Unread</button>
+                                <button type="button" class="tab-btn" data-filter="complaint">Complaint Updates</button>
+                                <button type="button" class="tab-btn" data-filter="system">System</button>
+                            </div>
+
+                            <button type="button" class="btn-mark-read">
+                                <i class="fa-solid fa-check"></i> Mark all as read
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Notification Items List -->
+                    <div class="notifications-list">
+                        
+                        <!-- Item 1 (Unread) -->
+                        <div class="notif-item unread" data-category="unread complaint">
+                            <div class="notif-unread-dot"></div>
+                            <div class="notif-type-icon assigned"><i class="fa-solid fa-file-lines"></i></div>
+                            <div class="notif-content-body">
+                                <strong>Complaint Assigned</strong>
+                                <p>Your complaint CMP-1025 has been assigned to the Public Works Department.</p>
+                            </div>
+                            <div class="notif-meta-badges">
+                                <span class="tag cmp">CMP-1025</span>
+                                <span class="timestamp"><i class="fa-regular fa-clock"></i> Today, 11:10 AM</span>
+                            </div>
+                            <div class="notif-action-btn">
+                                <a href="track-complaint.html?id=1025" class="btn-view-notif">View Complaint <i class="fa-solid fa-arrow-right"></i></a>
+                                <button class="btn-more-options"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 (Unread) -->
+                        <div class="notif-item unread" data-category="unread complaint">
+                            <div class="notif-unread-dot"></div>
+                            <div class="notif-type-icon status-update"><i class="fa-solid fa-rotate"></i></div>
+                            <div class="notif-content-body">
+                                <strong>Complaint Status Updated</strong>
+                                <p>Your complaint CMP-1025 is now In Progress. The assigned officer has started working on the issue.</p>
+                            </div>
+                            <div class="notif-meta-badges">
+                                <span class="tag cmp">CMP-1025</span>
+                                <span class="timestamp"><i class="fa-regular fa-clock"></i> Today, 09:15 AM</span>
+                            </div>
+                            <div class="notif-action-btn">
+                                <a href="track-complaint.html?id=1025" class="btn-view-notif">View Complaint <i class="fa-solid fa-arrow-right"></i></a>
+                                <button class="btn-more-options"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="notif-item" data-category="complaint">
+                            <div class="notif-unread-dot" style="background: transparent;"></div>
+                            <div class="notif-type-icon ai-analysis"><i class="fa-solid fa-robot"></i></div>
+                            <div class="notif-content-body">
+                                <strong>AI Analysis Completed</strong>
+                                <p>AI analyzed your complaint and classified it as Road & Infrastructure with High priority.</p>
+                            </div>
+                            <div class="notif-meta-badges">
+                                <span class="tag ai-badge">AI Analysis</span>
+                                <span class="tag cmp">CMP-1025</span>
+                                <span class="timestamp"><i class="fa-regular fa-clock"></i> Yesterday, 04:25 PM</span>
+                            </div>
+                            <div class="notif-action-btn">
+                                <a href="track-complaint.html?id=1025" class="btn-view-notif">View Complaint <i class="fa-solid fa-arrow-right"></i></a>
+                                <button class="btn-more-options"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="notif-item" data-category="complaint">
+                            <div class="notif-unread-dot" style="background: transparent;"></div>
+                            <div class="notif-type-icon resolved"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="notif-content-body">
+                                <strong>Complaint Resolved</strong>
+                                <p>Your complaint CMP-1023 regarding the streetlight has been marked as resolved.</p>
+                            </div>
+                            <div class="notif-meta-badges">
+                                <span class="tag resolved-badge">Resolved</span>
+                                <span class="tag cmp">CMP-1023</span>
+                                <span class="timestamp"><i class="fa-regular fa-clock"></i> 08 Sep 2026, 03:40 PM</span>
+                            </div>
+                            <div class="notif-action-btn">
+                                <a href="track-complaint.html?id=1023" class="btn-view-notif">View Complaint <i class="fa-solid fa-arrow-right"></i></a>
+                                <button class="btn-more-options"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div class="notif-item" data-category="complaint">
+                            <div class="notif-unread-dot" style="background: transparent;"></div>
+                            <div class="notif-type-icon update-msg"><i class="fa-solid fa-comment-dots"></i></div>
+                            <div class="notif-content-body">
+                                <strong>Officer Added an Update</strong>
+                                <p>An update has been added to your complaint. Inspection has been completed and repair work has been scheduled.</p>
+                            </div>
+                            <div class="notif-meta-badges">
+                                <span class="tag cmp">CMP-1025</span>
+                                <span class="timestamp"><i class="fa-regular fa-clock"></i> 08 Sep 2026, 01:20 PM</span>
+                            </div>
+                            <div class="notif-action-btn">
+                                <a href="track-complaint.html?id=1025" class="btn-view-notif">View Complaint <i class="fa-solid fa-arrow-right"></i></a>
+                                <button class="btn-more-options"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Item 6 -->
+                        <div class="notif-item" data-category="system">
+                            <div class="notif-unread-dot" style="background: transparent;"></div>
+                            <div class="notif-type-icon security"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="notif-content-body">
+                                <strong>Account Security</strong>
+                                <p>Your CivicCare account profile was successfully updated.</p>
+                            </div>
+                            <div class="notif-meta-badges">
+                                <span class="tag system-badge">System</span>
+                                <span class="timestamp"><i class="fa-regular fa-clock"></i> 07 Sep 2026, 10:15 AM</span>
+                            </div>
+                            <div class="notif-action-btn">
+                                <a href="profile.html" class="btn-view-notif" style="visibility: hidden;">View</a>
+                                <button class="btn-more-options"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination Footer -->
+                    <div class="table-pagination-footer">
+                        <span class="pagination-info">Showing 1–6 of 8 notifications</span>
+                        <div class="pagination-buttons">
+                            <button class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">Next <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>&copy; 2026 CivicCare. Citizen Complaint Resolution System.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Interactive JS Filter Script -->
+    <script>
+        const tabBtns = document.querySelectorAll('.filter-tabs .tab-btn');
+        const notifItems = document.querySelectorAll('.notifications-list .notif-item');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                notifItems.forEach(item => {
+                    const categories = item.getAttribute('data-category');
+                    if (filter === 'all' || categories.includes(filter)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

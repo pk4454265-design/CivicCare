@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Officer Portal</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../css/officer-settings.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <div class="brand-text">
+                    <span>Officer Portal</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="../pages/officer.dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="../pages/assigned-complaint.html"><i class="fa-solid fa-file-lines"></i> Assigned complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/pending-complaint.html"><i class="fa-solid fa-clock-rotate-left"></i> Pending Complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/In-progess-complaint.html"><i class="fa-solid fa-spinner"></i> In Progress</a>
+                </li>
+                <li>
+                    <a href="../pages/resolved-complaint.html"><i class="fa-solid fa-circle-check"></i> Resolved Complaints</a>
+                </li>
+                <li>
+                    <a href="../pages/officer-notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="badge">3</span></a>
+                </li>
+                <li>
+                    <a href="../pages/officer-profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+                </li>
+                <li class="active">
+                    <a href="../pages/officer-settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Settings</h1>
+                    <p>Configure your account preferences, notifications, and security options.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="dot"></span>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <div class="avatar">PR</div>
+                        <div class="user-meta">
+                            <strong>Prashant Kumar</strong>
+                            <span>Municipal Officer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <!-- Backend Settings Form -->
+                <form action="/api/officer/settings/update" method="POST" class="settings-form-wrapper">
+                    
+                    <div class="settings-grid-layout">
+                        
+                        <!-- Left Column: Notification & Appearance -->
+                        <div class="settings-col">
+                            
+                            <!-- Notification Preferences Card -->
+                            <div class="settings-card">
+                                <div class="card-sec-title">
+                                    <div class="icon-box"><i class="fa-solid fa-bell-concierge"></i></div>
+                                    <div>
+                                        <h3>Notification Preferences</h3>
+                                        <p>Control how and when you receive system alerts.</p>
+                                    </div>
+                                </div>
+
+                                <div class="toggle-row-item">
+                                    <div class="toggle-text-info">
+                                        <strong>New Complaint Alerts</strong>
+                                        <span>Receive notifications when a new complaint is assigned.</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" name="alert_new_complaint" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="toggle-row-item">
+                                    <div class="toggle-text-info">
+                                        <strong>Citizen Query Updates</strong>
+                                        <span>Get notified when citizens reply or post inquiries.</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" name="alert_citizen_query" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="toggle-row-item">
+                                    <div class="toggle-text-info">
+                                        <strong>Email Digest</strong>
+                                        <span>Receive a daily summary of task statuses via email.</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" name="email_digest">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Appearance Settings Card -->
+                            <div class="settings-card">
+                                <div class="card-sec-title">
+                                    <div class="icon-box appearance"><i class="fa-solid fa-palette"></i></div>
+                                    <div>
+                                        <h3>Appearance & Display</h3>
+                                        <p>Customize your dashboard layout and language.</p>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>Theme Preference</label>
+                                    <div class="radio-group-flex">
+                                        <label class="radio-label"><input type="radio" name="theme" value="light" checked> Light</label>
+                                        <label class="radio-label"><input type="radio" name="theme" value="dark"> Dark</label>
+                                        <label class="radio-label"><input type="radio" name="theme" value="system"> System</label>
+                                    </div>
+                                </div>
+
+                                <div class="input-group mt-10">
+                                    <label>System Language</label>
+                                    <div class="input-wrap select-wrap">
+                                        <select name="language">
+                                            <option value="en" selected>English (Default)</option>
+                                            <option value="hi">Hindi</option>
+                                            <option value="pa">Punjabi</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Right Column: Security & Privacy -->
+                        <div class="settings-col">
+                            
+                            <!-- Security Settings Card -->
+                            <div class="settings-card">
+                                <div class="card-sec-title">
+                                    <div class="icon-box security"><i class="fa-solid fa-shield-halved"></i></div>
+                                    <div>
+                                        <h3>Security & Password</h3>
+                                        <p>Protect your official officer account.</p>
+                                    </div>
+                                </div>
+
+                                <div class="input-group mb-15">
+                                    <label>Password Management</label>
+                                    <div class="password-action-row">
+                                        <div class="input-wrap flex-grow">
+                                            <input type="password" value="••••••••••••" readonly>
+                                        </div>
+                                        <a href="change-password.html" class="btn-change-pwd">Change Password</a>
+                                    </div>
+                                </div>
+
+                                <div class="toggle-row-item">
+                                    <div class="toggle-text-info">
+                                        <strong>Two-Factor Authentication (2FA)</strong>
+                                        <span>Secure login via OTP verification code.</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" name="two_fa" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- System Logs & Session Card -->
+                            <div class="settings-card">
+                                <div class="card-sec-title">
+                                    <div class="icon-box session"><i class="fa-solid fa-laptop-code"></i></div>
+                                    <div>
+                                        <h3>Session Info</h3>
+                                        <p>Active login tracking details.</p>
+                                    </div>
+                                </div>
+
+                                <div class="session-info-box">
+                                    <div class="sess-detail">
+                                        <strong>Last Login IP:</strong> <span>192.168.1.45 (Secure Gateway)</span>
+                                    </div>
+                                    <div class="sess-detail">
+                                        <strong>Session Status:</strong> <span class="text-green">Active & Encrypted</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Action Footer Bar -->
+                    <div class="settings-action-footer">
+                        <button type="reset" class="btn-reset-default">Reset Defaults</button>
+                        <button type="submit" class="btn-save-settings">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Preferences
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>&copy; 2026 CivicCare. Municipal Officer Resolution System.</p>
+            </footer>
+        </main>
+    </div>
+
+</body>
+</html>

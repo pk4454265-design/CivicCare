@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details - CivicCare</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../css/view-complaint.css">
+</head>
+<body>
+
+    <div class="page-container">
+        <!-- Top Navigation Bar -->
+        <header class="top-action-bar">
+            <div class="bar-title">
+                <h1>Complaint Management</h1>
+                <p>Detailed view and action panel for civic issue resolution.</p>
+            </div>
+            <a href="../pages/assigned-complaint.html" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Back to Complaints
+            </a>
+        </header>
+
+        <!-- Main Body Grid (Optimized for Laptop, No extra scrolling) -->
+        <div class="complaint-details-grid">
+            
+            <!-- Left Card: Complaint Detailed Information -->
+            <div class="card-box">
+                <div>
+                    <div class="card-header-flex">
+                        <div class="comp-id">Complaint ID: CMP-1024</div>
+                        <div class="badge-group">
+                            <span class="badge pending">Pending</span>
+                            <span class="badge medium">Medium Priority</span>
+                        </div>
+                    </div>
+
+                    <div class="info-grid-compact">
+                        <div class="info-item">
+                            <label>Complaint Title</label>
+                            <span>Garbage overflow in market</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Category</label>
+                            <span>Sanitation</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Submitted By</label>
+                            <span>Citizen Name</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Submitted Date</label>
+                            <span>07 Sep 2026</span>
+                        </div>
+                        <div class="info-item full-width">
+                            <label>Location</label>
+                            <span>Market Area, Sector 15</span>
+                        </div>
+                        <div class="info-item full-width">
+                            <label>Description</label>
+                            <p class="desc-text">Garbage has not been collected for several days and waste is overflowing near the market.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-item full-width" style="margin-top: 0.4rem;">
+                    <label>Complaint Evidence</label>
+                    <div class="image-preview-container">
+                        <i class="fa-solid fa-image"></i>
+                        <span>market-garbage-evidence.jpg (Click to view full image)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Card: Status & Officer Action -->
+            <div class="card-box">
+                <div>
+                    <div class="section-title-small">
+                        <i class="fa-solid fa-timeline text-primary"></i> Complaint Status Timeline
+                    </div>
+
+                    <div class="timeline-steps">
+                        <div class="timeline-step completed">
+                            <i class="fa-solid fa-circle-check"></i> Submitted
+                        </div>
+                        <div class="timeline-step completed">
+                            <i class="fa-solid fa-circle-check"></i> Assigned
+                        </div>
+                        <div class="timeline-step active">
+                            <i class="fa-solid fa-circle-dot"></i> In Progress (Current)
+                        </div>
+                        <div class="timeline-step pending-step">
+                            <i class="fa-regular fa-circle"></i> Resolved
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Officer Action Form (Backend Compatible) -->
+                <div class="action-box-card">
+                    <div class="section-title-small">
+                        <i class="fa-solid fa-gears"></i> Officer Action Panel
+                    </div>
+
+                    <form action="/api/officer/complaint/update" method="POST" class="status-update-form">
+                        <input type="hidden" name="complaint_id" value="CMP-1024">
+                        <select name="new_status" required>
+                            <option value="" disabled selected>-- Select Status to Update --</option>
+                            <option value="In Progress">Move to In Progress</option>
+                            <option value="Resolved">Mark as Resolved</option>
+                            <option value="Rejected">Reject Issue</option>
+                        </select>
+                        <button type="submit" class="btn-update">
+                            <i class="fa-solid fa-floppy-disk"></i> Update Status
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="compact-footer">
+            <p>&copy; 2026 CivicCare. Municipal Officer Resolution Portal.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

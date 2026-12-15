@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints - CivicCare</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/my-complaints.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <div class="brand-text">
+                    <span>A Cleaner Tomorrow,<br>A Happier You</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="../pages/citizen-dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="../pages/register-complaint.html"><i class="fa-solid fa-square-plus"></i> Register Complaint</a>
+                </li>
+                <li class="active">
+                    <a href="../pages/my-complaint.html"><i class="fa-solid fa-folder-open"></i> My Complaints</a>
+                </li>
+                <li>
+                    <a href="../pages/track-complaint.html"><i class="fa-solid fa-magnifying-glass"></i> Track Complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/citizen-notification.html"><i class="fa-solid fa-bell"></i> Notification <span class="badge">2</span></a>
+                </li>
+                <li>
+                    <a href="../pages/profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-tagline">
+                    <strong>Clean Cities</strong>
+                    <span>Stronger Communities</span>
+                </div>
+                <a href="../index.html" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>My Complaints</h1>
+                    <p>View and manage all the complaints you have submitted.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="profile-info">
+                        <div class="avatar">RS</div>
+                        <div class="user-meta">
+                            <strong>Rahul Sharma</strong>
+                            <span>Citizen</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <!-- Statistics Cards Grid (4 Cards) -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon total"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="stat-details">
+                            <h3>Total Complaints</h3>
+                            <span class="stat-number">12</span>
+                            <p>All complaints submitted by you.</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon pending"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="stat-details">
+                            <h3>Pending</h3>
+                            <span class="stat-number">03</span>
+                            <p>Awaiting action from department.</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon progress"><i class="fa-solid fa-spinner"></i></div>
+                        <div class="stat-details">
+                            <h3>In Progress</h3>
+                            <span class="stat-number">02</span>
+                            <p>Currently being processed.</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon resolved"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="stat-details">
+                            <h3>Resolved</h3>
+                            <span class="stat-number">07</span>
+                            <p>Successfully resolved complaints.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Complaints Section -->
+                <div class="table-card">
+                    <div class="table-header-controls">
+                        <div class="table-title">
+                            <h2>All Complaints</h2>
+                            <p>Here are all the complaints you have submitted.</p>
+                        </div>
+                        
+                        <!-- Search & Filter Controls Form (Backend GET request ready) -->
+                        <form action="/api/complaints/filter" method="GET" class="filter-controls-form">
+                            <div class="search-input-wrap">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" name="search" placeholder="Search by complaint ID or title...">
+                            </div>
+
+                            <!-- Filter Buttons -->
+                            <div class="filter-tabs">
+                                <button type="button" class="tab-btn active" data-filter="all">All</button>
+                                <button type="button" class="tab-btn" data-filter="pending">Pending</button>
+                                <button type="button" class="tab-btn" data-filter="progress">In Progress</button>
+                                <button type="button" class="tab-btn" data-filter="resolved">Resolved</button>
+                            </div>
+
+                            <div class="category-select-wrap">
+                                <select name="category">
+                                    <option value="" selected>All Categories</option>
+                                    <option value="roads">Road & Infrastructure</option>
+                                    <option value="sanitation">Garbage & Sanitation</option>
+                                    <option value="street_light">Street Light</option>
+                                    <option value="water">Water Supply</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Complaints Data Table -->
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Location</th>
+                                    <th>Submitted</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Backend loop (e.g. Jinja/Thymeleaf/EJS) will render rows here -->
+                                <tr>
+                                    <td><strong>CMP-1025</strong></td>
+                                    <td>Large pothole near Sector 15</td>
+                                    <td>Road & Infrastructure</td>
+                                    <td>Sector 15</td>
+                                    <td>08 Sep 2026</td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge progress">In Progress</span></td>
+                                    <td>
+                                        <a href="view-complaint.html?id=1025" class="btn-view-details">
+                                            View Details <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CMP-1024</strong></td>
+                                    <td>Garbage not collected for several days</td>
+                                    <td>Garbage & Sanitation</td>
+                                    <td>Ward 12</td>
+                                    <td>06 Sep 2026</td>
+                                    <td><span class="priority-badge medium">Medium</span></td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <a href="view-complaint.html?id=1024" class="btn-view-details">
+                                            View Details <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CMP-1023</strong></td>
+                                    <td>Streetlight not working</td>
+                                    <td>Street Light</td>
+                                    <td>Main Market Road</td>
+                                    <td>04 Sep 2026</td>
+                                    <td><span class="priority-badge medium">Medium</span></td>
+                                    <td><span class="status-badge resolved">Resolved</span></td>
+                                    <td>
+                                        <a href="view-complaint.html?id=1023" class="btn-view-details">
+                                            View Details <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CMP-1022</strong></td>
+                                    <td>Water leakage near residential area</td>
+                                    <td>Water Supply</td>
+                                    <td>Sector 8</td>
+                                    <td>02 Sep 2026</td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge resolved">Resolved</span></td>
+                                    <td>
+                                        <a href="view-complaint.html?id=1022" class="btn-view-details">
+                                            View Details <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination Footer -->
+                    <div class="table-pagination-footer">
+                        <span class="pagination-info">Showing 1–4 of 12 complaints</span>
+                        <div class="pagination-buttons">
+                            <button class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">3</button>
+                            <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>&copy; 2026 CivicCare. Citizen Complaint Resolution System.</p>
+                <div class="footer-links">
+                    <span>People</span> &bull; <span>Clean Cities</span> &bull; <span>Better Tomorrow</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script>
+    // Simple filter functionality for All Complaints table
+    const tabButtons = document.querySelectorAll('.filter-tabs .tab-btn');
+    const tableRows = document.querySelectorAll('table tbody tr');
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active class from all buttons
+            tabButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filterValue = btn.textContent.trim().toLowerCase();
+
+            tableRows.forEach(row => {
+                const statusBadge = row.querySelector('.status-badge').textContent.trim().toLowerCase();
+                
+                if (filterValue === 'all' || statusBadge === filterValue) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

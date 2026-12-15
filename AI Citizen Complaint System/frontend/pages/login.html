@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Citizen Complaint System</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- Left Side: Welcome & Roles -->
+        <div class="login-left">
+            <div class="brand-logo">
+                <i class="fa-solid fa-hands-holding-child"></i>
+            </div>
+            
+            <div class="welcome-text">
+                <h1>Welcome Back</h1>
+                <p>Choose your role to continue.</p>
+            </div>
+
+            <!-- Role Selection Cards -->
+            <div class="role-cards-container">
+                <div class="role-card active" data-role="citizen">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Citizen</span>
+                </div>
+                <div class="role-card" data-role="admin">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Admin</span>
+                </div>
+                <div class="role-card" data-role="officer">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Officer</span>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <p>"A responsive government builds a stronger nation."</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form Card -->
+        <div class="login-right">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>Login</h2>
+                    <p>Access your account and continue making a difference.</p>
+                </div>
+
+                <form>
+                    <!-- Email / User ID Field -->
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fa-regular fa-envelope"></i></span>
+                        <input type="text" name="email" placeholder="Email or User ID" required>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="input-group">
+                        <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" name="password" id="password" placeholder="Password" required>
+                        <span class="password-toggle" id="togglePassword"><i class="fa-regular fa-eye"></i></span>
+                    </div>
+
+                    <!-- Options Row -->
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="../pages/forgot-password.html" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn-submit">
+                        Login <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Navigation & Register Actions -->
+                <div class="form-footer">
+                    <a href="../index.html" class="back-home">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Home
+                    </a>
+                    
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <p class="register-prompt">
+                        Don't have an account? <a href="../pages/registration.html">Register</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple JS for Interactive Role Selection & Password Toggle -->
+    <script>
+        // Role cards toggle active state
+        const roleCards = document.querySelectorAll('.role-card');
+        roleCards.forEach(card => {
+            card.addEventListener('click', () => {
+                roleCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+            });
+        });
+
+        // Toggle password visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.innerHTML = type === 'password' ? '<i class="fa-regular fa-eye"></i>' : '<i class="fa-regular fa-eye-slash"></i>';
+        });
+    </script>
+</body>
+</html>

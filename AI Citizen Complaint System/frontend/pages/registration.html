@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - AI Citizen Complaint System</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/register.css">
+</head>
+<body>
+
+    <div class="register-container">
+        <!-- Left Side: Branding & Registration Guidelines -->
+        <div class="register-left">
+            <div class="brand-logo">
+                <i class="fa-solid fa-hands-holding-child"></i>
+            </div>
+            
+            <div class="brand-message">
+                <div class="hero-quote-box">
+                    <h2>Before You Create Your Account</h2>
+                </div>
+                
+                <!-- 4 Steps Guidelines -->
+                <div class="guidelines-list">
+                    <div class="guide-item">
+                        <span class="guide-num">01</span>
+                        <div class="guide-text">
+                            <strong>Use your real details</strong>
+                            <p>Enter your correct name and email for accurate account management.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <span class="guide-num">02</span>
+                        <div class="guide-text">
+                            <strong>Choose a secure password</strong>
+                            <p>Create a strong password that you don't use on other websites.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <span class="guide-num">03</span>
+                        <div class="guide-text">
+                            <strong>Keep your User ID memorable</strong>
+                            <p>Your User ID helps you identify and access your account easily.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <span class="guide-num">04</span>
+                        <div class="guide-text">
+                            <strong>Complete your registration</strong>
+                            <p>Accept Terms & Conditions and click Create Account to finish.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="left-footer-placeholder">
+                <!-- Balance spacing -->
+            </div>
+        </div>
+
+        <!-- Right Side: Registration Form Card -->
+        <div class="register-right">
+            <div class="form-card">
+                <!-- Top Back to Home Link matching wireframe -->
+                <div class="top-nav-link">
+                    <a href="../pages/login.html" class="back-home-top">
+                        <i class="fa-solid fa-house"></i> Back to Home
+                    </a>
+                </div>
+
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Register to report and track your complaint</p>
+                </div>
+
+                <!-- Form without hardcoded backend action to prevent blank page -->
+                <form id="registrationForm">
+                    
+                    <!-- Full Name Field -->
+                    <div class="input-group">
+                        <label for="fullname">Full Name</label>
+                        <div class="input-field-wrapper">
+                            <span class="input-icon"><i class="fa-regular fa-user"></i></span>
+                            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+
+                    <!-- Email Address Field -->
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-field-wrapper">
+                            <span class="input-icon"><i class="fa-regular fa-envelope"></i></span>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                    </div>
+
+                    <!-- Role Field -->
+                    <div class="input-group">
+                        <label for="role">Role</label>
+                        <div class="input-field-wrapper select-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+                            <select id="role" name="role" required>
+                                <option value="" disabled selected>Select your role</option>
+                                <option value="citizen">Citizen</option>
+                                <option value="admin">Admin</option>
+                                <option value="officer">Officer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="input-field-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                            <span class="password-toggle" id="togglePassword"><i class="fa-regular fa-eye"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div class="input-group">
+                        <label for="confirm_password">Confirm Password</label>
+                        <div class="input-field-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                            <span class="password-toggle" id="toggleConfirmPassword"><i class="fa-regular fa-eye"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Security Question Dropdown -->
+                    <div class="input-group">
+                        <label for="security_question">Security Question</label>
+                        <div class="input-field-wrapper select-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                            <select id="security_question" name="security_question" required>
+                                <option value="" disabled selected>Select a security question</option>
+                                <option value="pet_name">What is your pet name?</option>
+                                <option value="first_school">What was your first school?</option>
+                                <option value="birth_city">In what city were you born?</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Security Answer Input Field -->
+                    <div class="input-group">
+                        <label for="security_answer">Security Answer</label>
+                        <div class="input-field-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-key"></i></span>
+                            <input type="text" id="security_answer" name="security_answer" placeholder="Enter your answer" required>
+                        </div>
+                    </div>
+
+                    <!-- Terms & Conditions Checkbox -->
+                    <div class="form-options">
+                        <label class="terms-checkbox">
+                            <input type="checkbox" name="terms" id="terms" required> 
+                            <span>I agree the Terms & Condition</span>
+                        </label>
+                    </div>
+
+                    <!-- Create Account Submit Button -->
+                    <button type="submit" class="btn-submit">
+                        Create Account <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Footer Navigation to Login -->
+                <div class="form-footer">
+                    <p class="login-prompt">
+                        Already have an account? <a href="../pages/login.html">Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Password Toggles and Role-Based Routing -->
+    <script>
+        // Toggle Password Visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.innerHTML = type === 'password' ? '<i class="fa-regular fa-eye"></i>' : '<i class="fa-regular fa-eye-slash"></i>';
+        });
+
+        // Toggle Confirm Password Visibility
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const confirmPasswordInput = document.getElementById('confirm_password');
+        toggleConfirmPassword.addEventListener('click', () => {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            toggleConfirmPassword.innerHTML = type === 'password' ? '<i class="fa-regular fa-eye"></i>' : '<i class="fa-regular fa-eye-slash"></i>';
+        });
+
+        // Form Submit & Role-Based Dashboard Redirect Logic
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Blank page aane se rokte hain
+
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            const selectedRole = document.getElementById('role').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match. Please check again.');
+                return;
+            }
+
+            // Role ke mutabiq sahi dashboard par redirect karna
+            if (selectedRole === 'citizen') {
+                window.location.href = 'citizen-dashboard.html'; // Apne citizen dashboard ka path yahan dein
+            } else if (selectedRole === 'officer') {
+                window.location.href = 'officer.dashboard.html'; // Officer dashboard
+            } else if (selectedRole === 'admin') {
+                window.location.href = 'admin-dashboard.html'; // Admin dashboard
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>

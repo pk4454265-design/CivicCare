@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../css/profile.css">
+    <!-- Internal CSS for specific page-level overrides and Dropdown styling -->
+    <style>
+        .profile-hero-banner {
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 1.25rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Profile Dropdown Component Fix */
+        .profile-dropdown-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer; /* Cursor pointer ensure karne ke liye */
+            padding: 0.2rem 0.4rem;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .profile-info:hover {
+            background: #f1f5f9;
+        }
+
+        .dropdown-chevron {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            transition: transform 0.2s ease;
+        }
+
+        .profile-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 220px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            display: none; /* Default hidden */
+            flex-direction: column;
+            z-index: 9999;
+        }
+
+/* Jab active class lagegi tab show hoga */
+    .profile-dropdown-wrapper.active .profile-dropdown-menu {
+        display: flex !important;
+    }
+
+    .profile-dropdown-wrapper.active .dropdown-chevron {
+        transform: rotate(180deg);
+    }
+
+    .dropdown-user-header {
+        padding: 0.85rem 1rem;
+        background: #f8fafc;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+
+    .dropdown-user-header strong {
+        font-size: 0.8rem;
+        color: #0f172a;
+        display: block;
+    }
+
+    .dropdown-user-header span {
+        font-size: 0.68rem;
+        color: var(--text-light);
+    }
+
+    .dropdown-divider {
+        height: 1px;
+        background: var(--border-color);
+        width: 100%;
+    }
+
+    .dropdown-links-list {
+        list-style: none;
+        padding: 0.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .dropdown-links-list li a {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        color: var(--text-color);
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 500;
+        border-radius: 6px;
+    }
+
+    .dropdown-links-list li a:hover {
+        background: var(--primary-light);
+        color: var(--primary-color);
+    }
+
+    .dropdown-links-list li a i {
+        font-size: 0.82rem;
+        color: var(--text-light);
+        width: 16px;
+    }
+
+    .dropdown-logout-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.65rem 1rem;
+        color: #ef4444;
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+
+    .dropdown-logout-item:hover {
+        background: #fef2f2;
+    }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <div class="brand-text">
+                    <h2>CivicCare</h2>
+                    <span>A Cleaner Tomorrow,<br>A Happier You</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="../pages/citizen-dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="../pages/register-complaint.html"><i class="fa-solid fa-square-plus"></i> Register Complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/my-complaint.html"><i class="fa-solid fa-folder-open"></i> My Complaints</a>
+                </li>
+                <li>
+                    <a href="../pages/track-complaint.html"><i class="fa-solid fa-magnifying-glass"></i> Track Complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/notification.html"><i class="fa-solid fa-bell"></i> Notification <span class="badge">2</span></a>
+                </li>
+                <li class="active">
+                    <a href="../pages/profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+                </li>
+                <li>
+                    <a href="../pages/setting.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-tagline">
+                    <strong>Clean Cities</strong>
+                    <span>Stronger Communities</span>
+                </div>
+                <a href="../index.html" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>My Profile</h1>
+                    <p>Manage your personal information and account details.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+
+                    <!-- Profile Dropdown Integration -->
+                    <div class="profile-dropdown-wrapper" id="profileDropdownToggle">
+                        <div class="profile-info">
+                            <div class="avatar">R</div>
+                            <div class="user-meta">
+                                <strong>Rahul Sharma</strong>
+                                <span>Citizen</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down dropdown-chevron"></i>
+                        </div>
+
+                        <!-- Dropdown Menu Box -->
+                        <div class="profile-dropdown-menu" id="profileDropdownMenu">
+                            <div class="dropdown-user-header">
+                                <strong>Rahul Sharma</strong>
+                                <span>rahul.sharma@example.com</span>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <ul class="dropdown-links-list">
+                                <li><a href="../pages/profile.html"><i class="fa-solid fa-user"></i> My Profile</a></li>
+                                <li><a href="../pages/setting.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                                <li><a href="../pages/notification.html"><i class="fa-solid fa-bell"></i> Notifications</a></li>
+                            </ul>
+                            <div class="dropdown-divider"></div>
+                            <a href="../index.html" class="dropdown-logout-item">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <!-- Profile Hero Banner -->
+                <div class="profile-hero-banner">
+                    <div class="hero-left-profile">
+                        <div class="profile-big-avatar">R</div>
+                        <div class="profile-hero-meta">
+                            <h2>Rahul Sharma</h2>
+                            <span class="user-role-badge">Citizen</span>
+                            <span class="member-since">CivicCare Member since 2026</span>
+                            <div class="verified-pill"><i class="fa-solid fa-circle-check"></i> Verified Account</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-center-quote">
+                        <p>&ldquo;Together for Cleaner Cities and Better Communities.&rdquo;</p>
+                    </div>
+
+                    <div class="hero-right-action">
+                        <a href="#edit" class="btn-edit-profile">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Profile Main Grid Layout -->
+                <div class="profile-grid-sections">
+                    
+                    <!-- Left Column: Personal Info & Account Security -->
+                    <div class="profile-col-left">
+                        
+                        <!-- Personal Information Card -->
+                        <div class="profile-card">
+                            <div class="card-sec-title">
+                                <div class="icon-box"><i class="fa-regular fa-user"></i></div>
+                                <div>
+                                    <h3>Personal Information</h3>
+                                    <p>Your basic personal details.</p>
+                                </div>
+                            </div>
+
+                            <form action="/api/profile/update" method="POST" class="profile-form-grid">
+                                <div class="input-group">
+                                    <label>Full Name</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-regular fa-user"></i>
+                                        <input type="text" name="fullname" value="Rahul Sharma" required>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>Email Address</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-regular fa-envelope"></i>
+                                        <input type="email" name="email" value="rahul.sharma@example.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>Phone Number</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-solid fa-phone"></i>
+                                        <input type="text" name="phone" value="+91 98765 43210" required>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>User ID</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-solid fa-id-badge"></i>
+                                        <input type="text" name="userid" value="CIV-2026-00125" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>Date of Birth</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-regular fa-calendar"></i>
+                                        <input type="text" name="dob" value="15 August 2004">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>Gender</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-solid fa-venus-mars"></i>
+                                        <input type="text" name="gender" value="Male">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Account Security Card -->
+                        <div class="profile-card">
+                            <div class="card-sec-title">
+                                <div class="icon-box security"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div>
+                                    <h3>Account Security</h3>
+                                    <p>Keep your account secure.</p>
+                                </div>
+                            </div>
+
+                            <div class="security-form-grid">
+                                <div class="input-group">
+                                    <label>Password</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <input type="password" value="••••••••••••" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>Last Password Change</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-regular fa-clock"></i>
+                                        <input type="text" value="Recently updated" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="sec-action-full">
+                                    <a href="change-password.html" class="btn-change-password">
+                                        Change Password <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="security-status-badges">
+                                <div class="sec-badge-item">
+                                    <i class="fa-solid fa-circle-check text-green"></i>
+                                    <div>
+                                        <strong>Email verified</strong>
+                                        <span>Your email address is verified.</span>
+                                    </div>
+                                </div>
+                                <div class="sec-badge-item">
+                                    <i class="fa-solid fa-circle-check text-green"></i>
+                                    <div>
+                                        <strong>Account secured</strong>
+                                        <span>Your account is protected with secure login.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Address Information & Account Status -->
+                    <div class="profile-col-right">
+                        
+                        <!-- Address Information Card -->
+                        <div class="profile-card">
+                            <div class="card-sec-title">
+                                <div class="icon-box address"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <h3>Address Information</h3>
+                                    <p>Your current residential address.</p>
+                                </div>
+                            </div>
+
+                            <form action="/api/profile/address" method="POST" class="profile-form-grid single-col">
+                                <div class="input-group">
+                                    <label>Address</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-solid fa-house-chimney"></i>
+                                        <input type="text" name="address" value="Sector 15, Chandigarh">
+                                    </div>
+                                </div>
+
+                                <div class="address-row-split">
+                                    <div class="input-group">
+                                        <label>City</label>
+                                        <div class="input-wrap">
+                                            <i class="fa-solid fa-city"></i>
+                                            <input type="text" name="city" value="Chandigarh">
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>PIN Code</label>
+                                        <div class="input-wrap">
+                                            <i class="fa-solid fa-map-pin"></i>
+                                            <input type="text" name="pincode" value="160015">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>State</label>
+                                    <div class="input-wrap">
+                                        <i class="fa-solid fa-map"></i>
+                                        <input type="text" name="state" value="Chandigarh">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Account Status Card -->
+                        <div class="profile-card">
+                            <div class="card-sec-title">
+                                <div class="icon-box status"><i class="fa-solid fa-chart-pie"></i></div>
+                                <div>
+                                    <h3>Account Status</h3>
+                                    <p>Your account details and role.</p>
+                                </div>
+                            </div>
+
+                            <div class="account-status-boxes-grid">
+                                <div class="stat-box-item">
+                                    <span class="st-lbl">Account Status</span>
+                                    <div class="st-val-row">
+                                        <span class="active-dot"></span>
+                                        <strong>Active</strong>
+                                    </div>
+                                    <p>Your account is active and in good standing.</p>
+                                </div>
+
+                                <div class="stat-box-item">
+                                    <span class="st-lbl">Email Verification</span>
+                                    <div class="st-val-row">
+                                        <i class="fa-solid fa-circle-check text-green"></i>
+                                        <strong>Verified</strong>
+                                    </div>
+                                    <p>Your email is verified for secure access.</p>
+                                </div>
+
+                                <div class="stat-box-item">
+                                    <span class="st-lbl">Role</span>
+                                    <div class="st-val-row">
+                                        <i class="fa-solid fa-user-shield text-blue"></i>
+                                        <strong>Citizen</strong>
+                                    </div>
+                                    <p>You are registered as a citizen.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Bottom Sticky or Flex Action Bar -->
+                <div class="profile-action-footer">
+                    <a href="citizen-dashboard.html" class="btn-cancel-profile">Cancel</a>
+                    <button type="submit" class="btn-save-profile">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                    </button>
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>&copy; 2026 CivicCare. Citizen Complaint Resolution System.</p>
+                <div class="footer-links">
+                    <span>Help</span> &bull; <span>Privacy</span> &bull; <span>Terms</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Dropdown Toggle Script -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const dropdownWrapper = document.getElementById('profileDropdownToggle');
+
+        if (dropdownWrapper) {
+            dropdownWrapper.addEventListener('click', function(e) {
+                e.stopPropagation(); // Event bubbling rokne ke liye
+                this.classList.toggle('active');
+            });
+
+            // Bahar kahin bhi click karne par dropdown close ho jaye
+            window.addEventListener('click', function() {
+                if (dropdownWrapper.classList.contains('active')) {
+                    dropdownWrapper.classList.remove('active');
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>

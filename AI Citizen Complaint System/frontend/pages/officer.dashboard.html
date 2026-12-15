@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Dashboard</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../css/officer-dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <div class="brand-text">
+                    <span>Officer Portal</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="active">
+                    <a href="../pages/officer.dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="../pages/assigned-complaint.html"><i class="fa-solid fa-file-lines"></i> Assigned complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/pending-complaint.html"><i class="fa-solid fa-clock-rotate-left"></i> Pending Complaint</a>
+                </li>
+                <li>
+                    <a href="../pages/In-progess-complaint.html"><i class="fa-solid fa-spinner"></i> In Progress</a>
+                </li>
+                <li>
+                    <a href="../pages/resolved-complaint.html"><i class="fa-solid fa-circle-check"></i> Resolved Complaints</a>
+                </li>
+                <li>
+                    <a href="../pages/officer-notifications.html"><i class="fa-solid fa-bell"></i> Notifications <span class="badge">3</span></a>
+                </li>
+                <li>
+                    <a href="../pages/officer-profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+                </li>
+                <li>
+                    <a href="../pages/officer-settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="../index.html" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Officer Dashboard</h1>
+                    <p>Monitor assigned complaints and manage civic issues efficiently.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="dot"></span>
+                    </div>
+                    
+                    <!-- Profile Dropdown -->
+                    <div class="profile-dropdown-wrapper" id="profileDropdownToggle">
+                        <div class="profile-info">
+                            <div class="avatar">PR</div>
+                            <div class="user-meta">
+                                <strong>Prashant Kumar</strong>
+                                <span>Municipal Officer</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down dropdown-chevron"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <div class="welcome-banner">
+                    <h2>Good Morning, Prashant!</h2>
+                    <p>Here's an overview of your assigned tasks and today's status.</p>
+                </div>
+
+                <!-- 4 Top Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon total"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="stat-details">
+                            <h3>Total Assigned</h3>
+                            <span class="stat-number" id="totalCount">48</span>
+                            <p>Complaints assigned to you</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon pending"><i class="fa-solid fa-clock"></i></div>
+                        <div class="stat-details">
+                            <h3>Pending Reviews</h3>
+                            <span class="stat-number" id="pendingCount">12</span>
+                            <p>Awaiting your review</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon progress"><i class="fa-solid fa-spinner"></i></div>
+                        <div class="stat-details">
+                            <h3>In Progress</h3>
+                            <span class="stat-number" id="progressCount">08</span>
+                            <p>Currently being processed</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon resolved"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="stat-details">
+                            <h3>Resolved This Month</h3>
+                            <span class="stat-number" id="resolvedCount">28</span>
+                            <p>Successfully resolved</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Section: Recent Assigned Complaints & Complaint Status Overview -->
+                <div class="officer-grid-layout">
+                    
+                    <!-- Left: Recent Assigned Complaints Table -->
+                    <div class="card-box recent-table-card">
+                        <div class="card-header-flex">
+                            <div>
+                                <h3>Recent Assigned Complaints</h3>
+                                <p>Review and manage the latest complaints assigned to you.</p>
+                            </div>
+                            <a href="../pages/assigned-complaint.html" class="view-all-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Complaint ID</th>
+                                        <th>Complaint Title</th>
+                                        <th>Category</th>
+                                        <th>Priority</th>
+                                        <th>Submitted</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>CMP-1025</strong></td>
+                                        <td>Large pothole near Sector 15</td>
+                                        <td>Roads</td>
+                                        <td><span class="priority-badge high">High</span></td>
+                                        <td>08 Sep 2026</td>
+                                        <td><span class="status-badge progress">In Progress</span></td>
+                                        <td><a href="" class="btn-action">View <i class="fa-solid fa-arrow-right"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>CMP-1024</strong></td>
+                                        <td>Garbage overflow in market</td>
+                                        <td>Sanitation</td>
+                                        <td><span class="priority-badge medium">Medium</span></td>
+                                        <td>07 Sep 2026</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td><a href="view-complaint.html?id=1024" class="btn-action">View <i class="fa-solid fa-arrow-right"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>CMP-1021</strong></td>
+                                        <td>Streetlight not working near school</td>
+                                        <td>Electrical</td>
+                                        <td><span class="priority-badge low">Low</span></td>
+                                        <td>05 Sep 2026</td>
+                                        <td><span class="status-badge resolved">Resolved</span></td>
+                                        <td><a href="view-complaint.html?id=1021" class="btn-action">View <i class="fa-solid fa-arrow-right"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right: Complaint Status Overview (Percentages & Progress Bars via JS) -->
+                    <div class="card-box status-overview-card">
+                        <div class="card-header-flex">
+                            <h3>Complaint Status Overview</h3>
+                        </div>
+
+                        <div class="progress-bars-container">
+                            <!-- Pending -->
+                            <div class="progress-item">
+                                <div class="prog-info">
+                                    <span>Pending Complaints</span>
+                                    <strong id="pendingText">12 (25%)</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill pending-fill" id="pendingBar" style="width: 25%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Under Review / In Progress -->
+                            <div class="progress-item">
+                                <div class="prog-info">
+                                    <span>Under Review</span>
+                                    <strong id="reviewText">6 (13%)</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill review-fill" id="reviewBar" style="width: 13%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- In Progress -->
+                            <div class="progress-item">
+                                <div class="prog-info">
+                                    <span>In Progress</span>
+                                    <strong id="inProgText">8 (17%)</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill progress-fill-bar" id="inProgBar" style="width: 17%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Resolved -->
+                            <div class="progress-item">
+                                <div class="prog-info">
+                                    <span>Resolved</span>
+                                    <strong id="resolvedText">28 (58%)</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill resolved-fill" id="resolvedBar" style="width: 58%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions Section -->
+                        <div class="quick-actions-box">
+                            <h4>Quick Actions</h4>
+                            <div class="quick-btns">
+                                <a href="assigned-complaints.html" class="q-btn"><i class="fa-solid fa-file-lines"></i> View Assigned Complaints</a>
+                                <a href="update-status.html" class="q-btn"><i class="fa-solid fa-pen-to-square"></i> Update Complaint Status</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>&copy; 2026 CivicCare. Municipal Officer Resolution System.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- JavaScript to calculate and render percentages dynamically -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Numbers from backend / database records
+            const total = 48;
+            const pending = 12;
+            const review = 6;
+            const inProgress = 8;
+            const resolved = 28;
+
+            // Calculate Percentages
+            const pendingPct = Math.round((pending / total) * 100);
+            const reviewPct = Math.round((review / total) * 100);
+            const inProgPct = Math.round((inProgress / total) * 100);
+            const resolvedPct = Math.round((resolved / total) * 100);
+
+            // Update DOM Elements dynamically
+            document.getElementById('pendingText').innerText = `${pending} complaints (${pendingPct}%)`;
+            document.getElementById('pendingBar').style.width = `${pendingPct}%`;
+
+            document.getElementById('reviewText').innerText = `${review} complaints (${reviewPct}%)`;
+            document.getElementById('reviewBar').style.width = `${reviewPct}%`;
+
+            document.getElementById('inProgText').innerText = `${inProgress} complaints (${inProgPct}%)`;
+            document.getElementById('inProgBar').style.width = `${inProgPct}%`;
+
+            document.getElementById('resolvedText').innerText = `${resolved} complaints (${resolvedPct}%)`;
+            document.getElementById('resolvedBar').style.width = `${resolvedPct}%`;
+        });
+    </script>
+</body>
+</html>

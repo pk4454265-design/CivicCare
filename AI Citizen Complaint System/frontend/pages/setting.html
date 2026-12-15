@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External CSS link -->
+    <link rel="stylesheet" href="../css/setting.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <div class="brand-text">
+                    <span>A Cleaner Tomorrow,<br>A Happier You</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="../pages/citizen-dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="../pages/register-complaint.html"><i class="fa-solid fa-square-plus"></i> Register Complaint</a></li>
+                <li><a href="../pages/my-complaint.html"><i class="fa-solid fa-folder-open"></i> My Complaints</a></li>
+                <li><a href="../pages/track-complaint.html"><i class="fa-solid fa-magnifying-glass"></i> Track Complaint</a></li>
+                <li><a href="../pages/notification.html"><i class="fa-solid fa-bell"></i> Notification <span class="badge">2</span></a></li>
+                <li><a href="../pages/profile.html"><i class="fa-solid fa-user"></i> My Profile</a></li>
+                <li class="active"><a href="../pages/setting.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+
+            <div class="sidebar-user-footer">
+                <div class="sidebar-user-avatar">R</div>
+                <div class="sidebar-user-meta">
+                    <strong>Rahul Sharma</strong>
+                    <span>Citizen</span>
+                    <div class="online-status"><span class="dot-green"></span> Online</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Settings</h1>
+                    <p>Manage your account preferences and application settings.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+
+                    <!-- Profile Dropdown -->
+                    <div class="profile-dropdown-wrapper" id="profileDropdownWrapper">
+                        <button class="profile-info" id="profileDropdownBtn" type="button">
+                            <div class="avatar">R</div>
+                            <div class="user-meta">
+                                <strong>Rahul Sharma</strong>
+                                <span>Citizen</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div class="profile-dropdown-menu" id="profileDropdownMenu">
+                            <div class="dropdown-user-info">
+                                <div class="dropdown-avatar">R</div>
+                                <div>
+                                    <strong>Rahul Sharma</strong>
+                                    <span>rahul.sharma@example.com</span>
+                                </div>
+                            </div>
+
+                            <div class="dropdown-divider"></div>
+
+                            <a href="../pages/profile.html" class="dropdown-item">
+                                <i class="fa-solid fa-user"></i>
+                                <span>My Profile</span>
+                            </a>
+
+                            <a href="../pages/settings.html" class="dropdown-item">
+                                <i class="fa-solid fa-gear"></i>
+                                <span>Settings</span>
+                            </a>
+
+                            <div class="dropdown-divider"></div>
+
+                            <a href="../pages/index.html" class="dropdown-item logout-item">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <form action="/api/settings/update" method="POST">
+                    <div class="settings-grid-layout">
+                        
+                        <!-- Left Column -->
+                        <div class="settings-col">
+                            <div class="settings-card">
+                                <div class="card-sec-title">
+                                    <div class="icon-box"><i class="fa-solid fa-user-gear"></i></div>
+                                    <div>
+                                        <h3>Account Settings</h3>
+                                        <p>Manage your notification and communication preferences.</p>
+                                    </div>
+                                </div>
+
+                                <div class="subsection-title">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <div>
+                                        <h4>Email Notifications</h4>
+                                        <p>Choose what updates you want to receive.</p>
+                                    </div>
+                                </div>
+
+                                <div class="toggle-row-item">
+                                    <div class="toggle-text-info">
+                                        <strong>Complaint status updates</strong>
+                                        <span>Get notified when there are changes in your complaint status.</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" name="notif_status" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="toggle-row-item">
+                                    <div class="toggle-text-info">
+                                        <strong>Complaint resolution updates</strong>
+                                        <span>Get notified when your complaint is resolved.</span>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" name="notif_resolution" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="settings-col">
+                            <div class="settings-card">
+                                <div class="card-sec-title">
+                                    <div class="icon-box security"><i class="fa-solid fa-shield-halved"></i></div>
+                                    <div>
+                                        <h3>Privacy & Security</h3>
+                                        <p>Keep your account secure and manage your privacy settings.</p>
+                                    </div>
+                                </div>
+
+                                <div class="input-group mb-15">
+                                    <label>Password</label>
+                                    <div class="password-action-row">
+                                        <div class="input-wrap flex-grow">
+                                            <input type="password" value="••••••••••••" readonly>
+                                        </div>
+                                        <a href="change-password.html" class="btn-change-pwd">Change Password</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="settings-action-footer">
+                        <button type="reset" class="btn-reset-default">Reset to Default</button>
+                        <button type="submit" class="btn-save-settings">Save Changes</button>
+                    </div>
+                </form>
+
+            </div>
+            
+            <footer class="main-footer">
+                <p>&copy; 2026 CivicCare. Citizen Complaint Resolution System.</p>
+                <div class="footer-links">
+                    <span>Help</span> &bull; <span>Privacy</span> &bull; <span>Terms</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Dropdown Interactive Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const dropdownBtn = document.getElementById('profileDropdownBtn');
+            const dropdownWrapper = dropdownBtn.closest('.profile-dropdown-wrapper');
+
+        dropdownBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownWrapper.classList.toggle('active');
+        });
+
+        // Bahar kahin click karne par dropdown close ho jaye
+        window.addEventListener('click', function() {
+            if (dropdownWrapper.classList.contains('active')) {
+                dropdownWrapper.classList.remove('active');
+            }
+        });
+    });
+    </script>
+</body>
+</html>
